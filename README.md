@@ -116,4 +116,4 @@ The microphone demo uses your browser's built-in Web Speech API.
 **Vyshnavi Satheesh** — UI/UX Designer, Toronto
 Master of Design, Inclusive Design, OCAD University 2025
 MRP paper: https://openresearch.ocadu.ca/id/eprint/4788
-Portfolio: coming soon
+[demo-page/index.html](https://vyshnavidesignux.github.io/shopeyes/)
