@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "ShopEyes",
+  "version": "1.0.0",
+  "description": "Voice-powered shopping assistant for blind and low-vision users. Speak to browse, search, and shop independently.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tts"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ShopEyes – Voice Shopping Assistant"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content_script.js"],
+      "css": ["shopeyes.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["shopeyes.css", "icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

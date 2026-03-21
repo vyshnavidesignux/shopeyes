@@ -1,0 +1,165 @@
+/* shopeyes.css – Injected widget styles */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+#shopeyes-widget {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 2147483647;
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+#shopeyes-widget.shopeyes-hidden {
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+#shopeyes-inner {
+  background: #1a1118;
+  border-radius: 20px;
+  padding: 18px 18px 14px;
+  width: 220px;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.4),
+    0 0 0 1px rgba(255,255,255,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+#shopeyes-inner::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, #c4606a 0%, transparent 65%);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+#shopeyes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+#shopeyes-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#shopeyes-eye {
+  width: 22px; height: 22px;
+  background: #c4606a;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#shopeyes-eye::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px; height: 8px;
+  background: #1a1118;
+  border-radius: 50%;
+}
+
+#shopeyes-brand {
+  font-family: 'DM Serif Display', serif;
+  font-size: 16px;
+  color: #fdf6ee;
+  letter-spacing: -0.3px;
+}
+
+#shopeyes-close {
+  background: rgba(255,255,255,0.08);
+  border: none;
+  color: rgba(255,255,255,0.5);
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+#shopeyes-close:hover {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+#shopeyes-status {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#shopeyes-mic {
+  width: 60px; height: 60px;
+  background: #c4606a;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(196, 96, 106, 0.5);
+  position: relative;
+}
+
+#shopeyes-mic:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 24px rgba(196, 96, 106, 0.65);
+}
+
+#shopeyes-mic.se-listening {
+  animation: seListenPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes seListenPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 96, 106, 0.7); }
+  50% { box-shadow: 0 0 0 14px rgba(196, 96, 106, 0); }
+}
+
+#shopeyes-mic.se-speaking {
+  background: #d4a853;
+  box-shadow: 0 4px 16px rgba(212, 168, 83, 0.5);
+  animation: seSpeakPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes seSpeakPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+#shopeyes-transcript {
+  font-size: 11px;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  min-height: 16px;
+  margin-bottom: 8px;
+  font-style: italic;
+  padding: 0 4px;
+}
+
+#shopeyes-hint {
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  text-align: center;
+  letter-spacing: 0.3px;
+}

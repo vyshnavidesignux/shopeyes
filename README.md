@@ -12,50 +12,41 @@
 
 ## What is ShopEyes?
 
-ShopEyes is a Chrome browser extension that enables blind and low-vision (BLV) 
-shoppers to browse and purchase cosmetics products entirely by voice — no photos, 
-no switching apps, no dependency on another person.
+ShopEyes is a Chrome browser extension that enables blind and low-vision (BLV) shoppers to browse and purchase cosmetics products entirely by voice — no photos, no switching apps, no dependency on another person.
 
-Inspired by Be My Eyes, ShopEyes removes the core constraint: instead of reacting 
-to a photo, it proactively integrates into the shopping page itself, reading product 
-details on demand through voice.
+Inspired by Be My Eyes, ShopEyes removes the core constraint: instead of reacting to a photo, it proactively integrates into the shopping page itself, reading product details on demand through voice.
 
 ---
 
 ## Research basis
 
-ShopEyes is the design output of a Master's Research Project completed at OCAD 
-University's Inclusive Design program (April 2025).
+ShopEyes is the design output of a Master's Research Project completed at OCAD University's Inclusive Design program (April 2025).
 
 The project operates as a two-layer system:
 
 **Layer 1 — The text model**
-A five-field structured content standard for accessible e-commerce product 
-descriptions. Validated with five BLV participants at OCAD's PAL Lab through 
-semi-structured interviews and co-design sessions. All five participants expressed 
-satisfaction with plain-language colour descriptions presented in this format.
+A five-field structured content standard for accessible e-commerce product descriptions. Validated with five BLV participants at OCAD's PAL Lab through semi-structured interviews and co-design sessions. All five participants expressed satisfaction with plain-language colour descriptions presented in this format.
 
 **Layer 2 — The browser plugin**
-A proposed delivery mechanism for the text model. Designed and prototyped as part 
-of this project. The plugin has not yet undergone usability testing — that is 
-identified as the next phase of validation.
+A proposed delivery mechanism for the text model. Designed and prototyped as part of this project. The plugin has not yet undergone usability testing — that is identified as the next phase of validation.
 
 > Full MRP paper: https://openresearch.ocadu.ca/id/eprint/4788
 
 ---
 
 ## Project structure
+
 ```
 shopeyes/
-├── extension/
-│   ├── manifest.json          Chrome MV3 manifest
-│   ├── popup.html             Extension popup UI
-│   ├── popup.js               Popup interactions
-│   ├── content_script.js      Page analysis + voice engine
-│   ├── background.js          Service worker
-│   └── shopeyes.css           Injected widget styles
+├── README.md
+├── manifest.json          Chrome MV3 manifest
+├── content_script.js      Page analysis + voice engine
+├── popup.html             Extension popup UI
+├── popup.js               Popup interactions
+├── background.js          Service worker
+├── shopeyes.css           Injected widget styles
 └── demo-page/
-    └── index.html             Portfolio demo page
+    └── index.html         Portfolio demo page
 ```
 
 ---
@@ -66,7 +57,7 @@ shopeyes/
 2. Open Chrome and go to `chrome://extensions/`
 3. Enable **Developer Mode** (toggle, top right)
 4. Click **"Load unpacked"**
-5. Select the `/extension` folder
+5. Select the root folder
 6. Navigate to any cosmetics product page
 7. The ShopEyes widget will appear automatically
 
